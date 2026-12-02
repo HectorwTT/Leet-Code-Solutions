@@ -1,0 +1,17 @@
+class Solution {
+    public int findMirrorException(int[] nums) {
+     HashMap<Integer,Integer> map=new HashMap<>();
+     for(int i=0;i<nums.length;i++){
+      if(!map.containsKey(nums[i]))map.put(nums[i],1);  
+     }       
+    
+    for(int i=0;i<nums.length;i++){
+     String number=""+nums[i];
+     StringBuffer sb= new StringBuffer(number);
+     sb.reverse();
+     int newNum=Integer.parseInt(sb.toString());
+     if(!map.containsKey(newNum)) return nums[i];  
+    }
+    return -1;
+    } 
+}
