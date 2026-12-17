@@ -1,0 +1,93 @@
+
+import java.util.Arrays;
+
+class Solution {
+    public int longestArithmetic(int[] nums) {
+
+        int n = nums.length;
+
+        if (n <= 1) return n;
+
+        int[] dpFromFront = new int[n];
+        int[] dpFromEnd = new int[n];
+
+        int answer = 2;
+
+        Arrays.fill(dpFromFront, 1);
+        Arrays.fill(dpFromEnd, 1);
+
+        // Build arithmetic sequence lengths from the front.
+        dpFromFront[1] = 2;
+
+        for (int i = 2; i < n; i++) {
+
+            int diff = nums[i - 1] - nums[i - 2];
+
+            if (nums[i] - nums[i - 1] == diff) {
+                dpFromFront[i] = dpFromFront[i - 1] + 1;
+            } else {
+                dpFromFront[i] = 2;
+            }
+
+            answer = Math.max(answer, dpFromFront[i]);
+        }
+
+        // Build arithmetic sequence lengths from the end.
+        dpFromEnd[n - 2] = 2;
+
+        for (int i = n - 3; i >= 0; i--) {
+
+            int diff = nums[i + 2] - nums[i + 1];
+
+            if (nums[i + 1] - nums[i] == diff) {
+                dpFromEnd[i] = dpFromEnd[i + 1] + 1;
+            } else {
+                dpFromEnd[i] = 2;
+            }
+
+            answer = Math.max(answer, dpFromEnd[i]);
+        }
+
+        // Try changing each element.
+        for (int i = 0; i < n; i++) {
+
+            int left = (i > 0) ? dpFromFront[i - 1] : 0;
+            int right = (i < n - 1) ? dpFromEnd[i + 1] : 0;
+
+            // Extend either side independently.
+            answer = Math.max(answer,
+                    Math.max(left + 1, right + 1));
+
+            // Try joining both sides.
+            if (i > 0 && i < n - 1) {
+
+                long diff2 = (long) nums[i + 1] - nums[i - 1];
+
+                if (diff2 % 2 == 0) {
+
+                    long diff = diff2 / 2;
+
+                    int leftLen = 1;
+                    int rightLen = 1;
+
+                    if (i > 1 &&
+                        (long) nums[i - 1] - nums[i - 2] == diff) {
+
+                        leftLen = left;
+                    }
+
+                    if (i + 2 < n &&
+                        (long) nums[i + 2] - nums[i + 1] == diff) {
+
+                        rightLen = right;
+                    }
+
+                    answer = Math.max(answer,
+                            leftLen + rightLen + 1);
+                }
+            }
+        }
+
+        return answer;
+    }
+}
