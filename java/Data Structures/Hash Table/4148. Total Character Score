@@ -1,0 +1,19 @@
+class Solution {
+    public int calculateScore(String word, String chars, int[] limits) {
+       int total=0;
+       HashMap<Character,Integer> map=new HashMap<>();
+       for(int i=0;i<limits.length;i++){
+        char ch=chars.charAt(i);
+        map.put(ch,limits[i]);
+       } 
+       for(int i=0;i<word.length();i++){
+        char ch=word.charAt(i);
+        if(!map.containsKey(ch))continue;
+        if(map.get(ch)!=0){
+         total++;
+         map.replace(ch,map.get(ch)-1);   
+        }
+       }
+       return total; 
+    }
+}
