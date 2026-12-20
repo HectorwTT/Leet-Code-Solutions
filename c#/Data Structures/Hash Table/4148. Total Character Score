@@ -1,0 +1,19 @@
+public class Solution {
+    public int CalculateScore(string word, string chars, int[] limits) {
+       int total=0;
+       Dictionary<char,int> map=new Dictionary<char,int>();
+       for(int i=0;i<limits.Length;i++){
+        char ch=chars[i];
+        map[ch]=limits[i];
+       } 
+       for(int i=0;i<word.Length;i++){
+        char ch=word[i];
+        if(!map.ContainsKey(ch))continue;
+        if(map[ch]!=0){
+         total++;
+         map[ch]=map[ch]-1;   
+        }
+       }
+       return total;   
+    }
+}
