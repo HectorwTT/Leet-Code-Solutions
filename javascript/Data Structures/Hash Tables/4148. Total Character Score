@@ -1,0 +1,17 @@
+var calculateScore = function(word, chars, limits) {
+       let total=0;
+       const map=new Map();
+       for(let i=0;i<limits.length;i++){
+        var ch=chars.charAt(i);
+        map.set(ch,limits[i]);
+       } 
+       for(let i=0;i<word.length;i++){
+        var ch=word.charAt(i);
+        if(!map.has(ch))continue;
+        if(map.get(ch)!=0){
+         total++;
+         map.set(ch,map.get(ch)-1);   
+        }
+       }
+       return total;    
+};
