@@ -1,0 +1,21 @@
+class Solution {
+    public double extremumRatioSum(int[] nums) {
+      double answer=0.0;
+      for(int i=0;i<nums.length;i++){
+       answer+=getTotal(nums,i); 
+      }
+      return answer;
+    }
+
+    public double getTotal(int [] nums,int index){
+     double mx=nums[index];
+     double mn=nums[index];
+     double ratio=mx/mn;
+     for(int i=index+1;i<nums.length;i++){
+      mx=Math.max(mx,nums[i]);
+      mn=Math.min(mn,nums[i]);
+      ratio+=(mx/mn);  
+     } 
+     return ratio;  
+    }
+}
