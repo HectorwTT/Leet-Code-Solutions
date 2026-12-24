@@ -1,0 +1,17 @@
+class Solution {
+    public String[] createGrid(int m, int n) {
+     String [][] grid=new String[m][n];
+     String []answer=new  String[m]  ;
+     Arrays.fill(answer,"");
+     for(int i=0;i<m;i++){
+      Arrays.fill(grid[i],"#");  
+     }  
+     grid[0][0]=".";
+     for(int j=0;j<grid[0].length;j++)grid[0][j]=".";
+     for(int i=0;i<grid.length;i++)grid[i][grid[0].length-1]=".";
+     for(int i=0;i<grid.length;i++){
+      for(int j=0;j<grid[i].length;j++)answer[i]+=grid[i][j];  
+     }
+     return answer;
+    }
+}
