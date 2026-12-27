@@ -1,0 +1,10 @@
+var maxLevel = function(x, fastRate, slowRate, t) {
+   if(t==0 || x==100) return x;  
+   else if(x<70){
+      if(fastRate>t) return x; 
+      else  return maxLevel(x+1,fastRate,slowRate,t-fastRate);
+   }else{
+        if(slowRate>t)return x;
+        else return maxLevel(x+1,fastRate,slowRate,t-slowRate);
+   }    
+};
